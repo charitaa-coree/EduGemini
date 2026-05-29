@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>EduGemini - Student Assistant</title>
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body { font-family: Arial, sans-serif; background: #0f0f1a; color: white; min-height: 100vh; display: flex; flex-direction: column; align-items: center; padding: 30px; }
+        h1 { color: #4285f4; font-size: 2.5em; margin-bottom: 5px; }
+        p.sub { color: #aaa; margin-bottom: 30px; }
+        .card { background: #1e1e2e; border-radius: 16px; padding: 30px; width: 100%; max-width: 700px; box-shadow: 0 0 30px rgba(66,133,244,0.2); }
+        select, textarea { width: 100%; padding: 12px; margin: 10px 0; border-radius: 10px; border: 1px solid #333; background: #2a2a3e; color: white; font-size: 1em; }
+        textarea { height: 120px; resize: none; }
+        button { width: 100%; padding: 14px; background: #4285f4; color: white; border: none; border-radius: 10px; font-size: 1.1em; cursor: pointer; margin-top: 10px; }
+        button:hover { background: #3367d6; }
+        .answer { margin-top: 20px; background: #2a2a3e; border-radius: 10px; padding: 20px; display: none; border-left: 4px solid #4285f4; line-height: 1.8; }
+        .loading { text-align: center; color: #4285f4; display: none; margin-top: 15px; }
+    </style>
+</head>
+<body>
+    <h1>🎓 EduGemini</h1>
+    <p class="sub">Your AI Assistant for Engineering Studies</p>
+    <div class="card">
+        <label>Select Subject:</label>
+        <select id="subject">
+            <option>Mathematics</option>
+            <option>Engineering Chemistry</option>
+            <option>Electrical Engineering</option>
+            <option>Computer Science</option>
+            <option>Management Studies</option>
+            <option>Physics</option>
+        </select>
+        <label>Ask Your Question:</label>
+        <textarea id="question" placeholder="Type your question here..."></textarea>
+        <button onclick="askQuestion()">⚡ Ask Gemini</button>
+        <div class="loading" id="loading">🤖 Gemini is thinking...</div>
+        <div class="answer" id="answer"></div>
+    </div>
+    <script>
+        async function askQuestion() {
+            const question = document.getElementById("question").value;
+            const subject = document.getElementById("subject").value;
+            if (!question) { alert("Please enter a question!"); return; }
+            document.getElementById("loading").style.display = "block";
+            document.getElementById("answer").style.display = "none";
+            const res = await fetch("/ask", {
+                method: "POST",
+                headers: { "Content-Type": "application/json" },
+                body: JSON.stringify({ question, subject })
+            });
+            const data = await res.json();
+            document.getElementById("loading").style.display = "none";
+            document.getElementById("answer").style.display = "block";
+            document.getElementById("answer").innerText = data.answer;
+        }
+    </script>
+</body>
+</html>
